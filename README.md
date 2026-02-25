@@ -1,1 +1,1 @@
-# Pistacia_diveristy
+# Pistacia_diversity
