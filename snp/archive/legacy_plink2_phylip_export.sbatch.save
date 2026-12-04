@@ -1,0 +1,41 @@
+#!/bin/bash -l
+#SBATCH -J phylogeny
+#SBATCH --output=phylogeny-%j.output
+#SBATCH --error=phylogeny-%j.error
+#SBATCH -t 240:00:00
+#SBATCH --partition=bmh
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=plunarodriguez@ucdavis.edu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+
+set -euo pipefail
+
+echo "Running on host: $(hostname)"
+echo "Starting at: $(date)"
+
+# Input VCF (already filtered)
+VCF_FILE="/group/gmonroegrp2/chaehee/Pablo/pistachio_pop_analysis/02_Pistacia_all/filtered/filtered_vcftools_155Pistacia.vcf"
+
+# Output directory (already exists)
+OUT_DIR="/group/gmonroegrp2/chaehee/Pablo/pistachio_pop_analysis/02_Pistacia_all/fasttree"
+
+# Output prefix for PLINK2
+PREFIX="$OUT_DIR/filtered_155Pistacia"
+
+# PHYLIP and tree output filenames
+PHYLIP_FILE="$PREFIX.phy"
+TREE_FILE="$PREFIX.tree.nwk"
+
+# Convert VCF to PHYLIP using PLINK2
+echo "Converting VCF to PHYLIP with PLINK2..."
+plink2 --vcf "$VCF_FILE" \
+       --vcf-half-call m \
+       --snps-only \
+       --export phylip \
+       --threads 32 \
+       --o
+
+echo "Phylogeny finished at: $(date)"
