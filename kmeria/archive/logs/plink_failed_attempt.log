@@ -1,0 +1,12 @@
+PLINK v1.9.0-b.8 64-bit (22 Oct 2024)
+Options in effect:
+  --vcf /group/gmonroegrp2/chaehee/Pablo/pistachio_pop_analysis/02_Pistacia_all/kmeria/04_bimbam_strict25/vcf/merged_all.vcf.gz  
+
+Hostname: bm23
+Working directory: /home/plunarod/pistachio/code/02_Pistacia_all/kmeria
+Start time: Fri Feb 13 12:22:53 2026
+
+Error: --vcf only accepts 1 parameter.
+For more information, try "plink --help <flag name>" or "plink --help | more".
+
+End time: Fri Feb 13 12:22:53 2026
